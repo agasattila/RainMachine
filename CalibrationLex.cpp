@@ -60,7 +60,7 @@ std::optional<CalibrationLex::Token> CalibrationLex::scan(const std::string &s, 
                         if (k == patternStr.size()-1) {
                             return Token{pattern.idx,i,patternStr.length()};
                         }
-                        else //When more patterns are still in game (eg. on 't' for two and three)
+                        else //When more patterns are still in game (eg. on 't' for "two" and "three")
                             ++patternIdx;
                     }
                 }
@@ -69,8 +69,47 @@ std::optional<CalibrationLex::Token> CalibrationLex::scan(const std::string &s, 
                     break;
             }
         }
-    } else {
-        throw std::invalid_argument("Reverse direction not implemented yet.");
+    } else { // Reverse scan
+        for(size_t i=length;i>0;--i) {
+
+            size_t sPos = i-1;
+
+            const char c = s[sPos];
+
+            //Digit is immediately accepted
+            if (isDigit(c,value)) {
+                return Token{value,sPos,1};
+            }
+
+            size_t partitionIdx = m_patternCanditates.size();
+            for(size_t k=0;i-k>0;++k) {
+
+                size_t patternIdx = 0;
+                while(patternIdx < partitionIdx) {
+
+                    Pattern& pattern = m_patternCanditates[patternIdx];
+                    const std::string_view& patternStr = *pattern.str;
+                    const size_t patternStrPos = patternStr.length() - k - 1;
+                    const size_t sIdx = sPos - k;
+
+                    //Not matching patterns are swapped to the end of vector
+                    if (patternStr[patternStrPos] != s[sIdx]) {
+                        --partitionIdx;
+                        std::swap(pattern,m_patternCanditates[partitionIdx]);
+                    } else {
+                        //A fully matched pattern is accepted and tokenized
+                        if (k == patternStr.size()-1) {
+                            return Token{pattern.idx,sIdx,patternStr.length()};
+                        }
+                        else //When more patterns are still in game (eg. on 't' for "two" and "three")
+                            ++patternIdx;
+                    }
+                }
+
+                if (0 == partitionIdx)
+                    break;
+            }
+        }
     }
 
     return {};
