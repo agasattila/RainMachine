@@ -5,10 +5,39 @@ project(RainMachine LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_executable(RainMachine main.cpp)
+enable_testing()
+
+include(FetchContent)
+
+FetchContent_Declare(
+    googletest
+    GIT_REPOSITORY https://github.com/google/googletest.git
+    GIT_TAG v1.15.2
+    GIT_SHALLOW TRUE
+)
+
+FetchContent_MakeAvailable(googletest)
+
+
+add_executable(RainMachine main.cpp
+    CalibrationLex.h CalibrationLex.cpp)
 
 include(GNUInstallDirs)
 install(TARGETS RainMachine
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
+
+add_executable(RainMachine_test
+    tests/CalibrationLex_test.cpp
+    CalibrationLex.cpp
+)
+
+target_include_directories(RainMachine_test PRIVATE
+    ${PROJECT_SOURCE_DIR}
+)
+
+target_link_libraries(RainMachine_test PRIVATE GTest::gtest_main)
+
+include(GoogleTest)
+gtest_discover_tests(RainMachine_test)
