@@ -16,15 +16,15 @@ CalibrationParser::Result_t CalibrationParser::scan(const std::string &line) con
     CalibrationLex::Token_t leftDigit = m_pLex->scan(line);
     CalibrationLex::Token_t rightDigit = m_pLex->scan(line,CalibrationLex::eReverse);
 
-    if (!leftDigit.has_value() || !rightDigit.has_value())
+    if (!leftDigit || !rightDigit)
         return {};
 
     if (!m_bAllowOverlap) {
-        if (leftDigit.value().pos + leftDigit.value().length > rightDigit.value().pos)
+        if (leftDigit->pos + leftDigit->length > rightDigit->pos)
             return {};
     }
 
-    return leftDigit.value().value*10 + rightDigit.value().value;
+    return leftDigit->value*10 + rightDigit->value;
 }
 
 } // namespace RainMachine
