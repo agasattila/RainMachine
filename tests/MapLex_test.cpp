@@ -94,10 +94,10 @@ TEST_F(MapLexTest, InvalidCoordinates)
     result = maplex.scan("..456*..");
     ASSERT_EQ(result.size(), 0);
 
-    result = maplex.scan("..*45678..");
+    result = maplex.scan("..*12345..");
     ASSERT_EQ(result.size(), 0);
 
-    result = maplex.scan("..45678*..");
+    result = maplex.scan("..12345*..");
     ASSERT_EQ(result.size(), 0);
 
     result = maplex.scan("..4567*.."); // minute out of range
@@ -122,10 +122,10 @@ TEST_F(MapLexTest, InvalidCoordinates)
     result = maplex_strict.scan("..456*..");
     ASSERT_EQ(result.size(), 0);
 
-    result = maplex_strict.scan("..*45678..");
+    result = maplex_strict.scan("..*12345..");
     ASSERT_EQ(result.size(), 0);
 
-    result = maplex_strict.scan("..45678*..");
+    result = maplex_strict.scan("..12345*..");
     ASSERT_EQ(result.size(), 0);
 
     result = maplex_strict.scan("..4567*.."); // minute out of range

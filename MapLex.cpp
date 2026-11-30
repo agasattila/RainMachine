@@ -37,7 +37,8 @@ std::vector<MapLex::Angle> MapLex::scan(const std::string &str) const
                 continue;
             }
         }
-        else if (isDigit(str[i])) { // pattern: <4 digit,symbol>
+        else if (isDigit(str[i])
+                 && (i == 0 || !isDigit(str[i - 1]))) { // pattern: <4 digit,symbol>
             canditate = {str.data() + i, 4};
             std::optional<Angle> angle = parseAngle(canditate);
             if (angle.has_value() && !isDigit(str[i+4]) && m_symbol(str[i+4])) {

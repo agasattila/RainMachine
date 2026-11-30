@@ -64,7 +64,7 @@ int main(int argc, char* argv[])
         if (opt == "-overlap") {
             bAllowOverlap = true;
         }
-        else if (opt == "-overflow") {
+        else if (opt == "-overflow" && cmd == "map") {
             bAllowOverflow = true;
         }
         else if (opt == "-verbose") {
