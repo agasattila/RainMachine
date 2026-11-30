@@ -22,7 +22,8 @@ FetchContent_MakeAvailable(googletest)
 add_executable(RainMachine main.cpp
     CalibrationLex.h CalibrationLex.cpp
     CalibrationParser.h CalibrationParser.cpp
-    TextProcess.h TextProcess.cpp)
+    TextProcess.h TextProcess.cpp
+    MapLex.h MapLex.cpp)
 
 include(GNUInstallDirs)
 install(TARGETS RainMachine
@@ -37,6 +38,8 @@ add_executable(RainMachine_test
     CalibrationParser.cpp
     tests/TextProcess_test.cpp
     TextProcess.cpp
+    tests/MapLex_test.cpp
+    MapLex.cpp
 )
 
 target_include_directories(RainMachine_test PRIVATE
