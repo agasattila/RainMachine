@@ -11,7 +11,7 @@ namespace RainMachine {
 class TextProcess
 {
 public:
-    TextProcess(const bool bVerbose = true);
+    explicit TextProcess(const bool bVerbose = true);
 
     struct Line {
         std::string str;
@@ -34,7 +34,7 @@ public:
 
     std::uint64_t calibration(std::istream& is, const bool bAllowOverlap = true, const bool bAcceptZero = false);
 
-    void map_locate(std::istream& is, const bool bAllowOverlap = true);
+    void map_locate(std::istream& is, const bool bAllowOverlap = true, const bool bAllowOverflow = false);
 
 private:
     bool m_bVerbose;

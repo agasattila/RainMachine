@@ -43,8 +43,9 @@ public:
      * @brief Constructs a geographical coordinate parser.
      * @param bOverlapAllowed Allows consecutive angles to share
      *        a common symbol during lexical analysis.
+     * @param bOverflowAllowed Accepts an arcminute higher than 59 and converts it to degree
      */
-    explicit MapParser(bool bOverlapAllowed = true);
+    explicit MapParser(bool bOverlapAllowed = true, bool bOverflowAllowed = false);
 
     MapParser(const MapParser&) = delete;
     MapParser(MapParser&&) = delete;

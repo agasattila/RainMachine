@@ -41,7 +41,10 @@ TEST_F(TextProcessTest, Map_example)
     input<<"......%755...."<<std::endl;
     input<<"...$.*........"<<std::endl;
     input<<".%1664.598...."<<std::endl;
-    input<<".%0500.%5559.."<<std::endl;
+    input<<".%0500.%5559.."<<std::endl; //out of range
+    input<<".%5954.%1228.."<<std::endl; //59°54′ 12°28′	1999,85 km	just in range
+    input<<".%5955.%1228.."<<std::endl; //59°55′ 12°28′	2001,70 km	out of range
+
 
     testing::internal::CaptureStdout();
 
@@ -53,6 +56,8 @@ TEST_F(TextProcessTest, Map_example)
               "41°57' 11°14' <In range>\n"
               "45°17' 16°17' <In range>\n"
               "5°0' 55°59'\n"
+              "59°54' 12°28' <In range>\n"
+              "59°55' 12°28'\n"
               );
 
 }

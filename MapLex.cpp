@@ -12,8 +12,8 @@ bool MapLex::symbolsDefault(const char c)
     return !isDigit(c) && c != '.';
 }
 
-MapLex::MapLex(bool bOverlapAllowed, symbol_t symbol) :
-    m_symbol(symbol), m_bOverlapAllowed(bOverlapAllowed)
+MapLex::MapLex(bool bOverlapAllowed, bool bOverflowAllowed, symbol_t symbol) :
+    m_symbol(symbol), m_bOverlapAllowed(bOverlapAllowed), m_bOverflowAllowed(bOverflowAllowed)
 {
 
 }
@@ -57,7 +57,7 @@ std::vector<MapLex::Angle> MapLex::scan(const std::string &str) const
     return result;
 }
 
-std::optional<MapLex::Angle> MapLex::parseAngle(std::string_view from)
+std::optional<MapLex::Angle> MapLex::parseAngle(std::string_view from) const
 {
     Angle coordinate; //0,0
 
@@ -82,9 +82,14 @@ std::optional<MapLex::Angle> MapLex::parseAngle(std::string_view from)
         }
     }
 
-    if (coordinate.m_minute > 59)
-        return {};
-
+    if (coordinate.m_minute > 59) {
+        if (m_bOverflowAllowed) {
+            coordinate.m_degree+=coordinate.m_minute / 60;
+            coordinate.m_minute=coordinate.m_minute % 60;
+        } else {
+            return {};
+        }
+    }
     return coordinate;
 }
 

@@ -44,9 +44,9 @@ std::uint64_t TextProcess::calibration(std::istream &is, const bool bAllowOverla
     return sum;
 }
 
-void TextProcess::map_locate(std::istream &is, const bool bAllowOverlap)
+void TextProcess::map_locate(std::istream &is, const bool bAllowOverlap, const bool bAllowOverflow)
 {
-    MapParser parser(bAllowOverlap);
+    MapParser parser(bAllowOverlap,bAllowOverflow);
     MapParser::Coordinate rome {
                                MapParser::Angle{romeRaw[0],romeRaw[1]}
                                ,MapParser::Angle{romeRaw[2],romeRaw[3]}
@@ -81,7 +81,7 @@ void TextProcess::map_locate(std::istream &is, const bool bAllowOverlap)
 
     std::ranges::for_each(pipeline, [this,&inRange](const auto& item) {
         if (m_bVerbose)
-            std::cout<<item.first;
+            std::cout<<item.first<<"\t";
 
         if (item.second) {
             std::cout<<*item.second;

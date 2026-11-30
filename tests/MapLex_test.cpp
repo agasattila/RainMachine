@@ -23,6 +23,7 @@ class MapLexTest : public ::testing::Test
 protected:
     MapLex maplex; //overlap enabled
     MapLex maplex_strict{false}; //overlap disabled
+    MapLex maplex_overflow{true,true}; //overlap and overflow enabled
 };
 
 TEST(AngleTest, Angle_class)
@@ -194,3 +195,13 @@ TEST_F(MapLexTest, ValidCoordinates)
     EXPECT_EQ(result[0],MapLex::Angle(41,57));
     EXPECT_EQ(result[1],MapLex::Angle(11,14));
 }
+
+TEST_F(MapLexTest, Coordinate_Overflow)
+{
+    MapLex::AngleVector result;
+
+    result = maplex_overflow.scan("..4566=...");
+    ASSERT_EQ(result.size(), 1);
+    EXPECT_EQ(result[0],MapLex::Angle(46,6));
+}
+

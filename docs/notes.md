@@ -20,3 +20,4 @@ The following cases are not explicitly addressed by the specification:
 - **Too many coordinates:** When a line contains 3 or even more coordinates. Handle it as invalid or use the first 2?
 - **Symbols:** Specification states "A dot is not a valid symbol.". I will handle everything not a digit or a dot as symbol.
   Strange effect: even whitespace can be a symbol
+- **Overflow** map.txt contains one line where the coordinate is invalid because of minute overflow `4566=`

@@ -70,9 +70,10 @@ public:
      * @brief Constructs a configurable lexical analyzer.
      * @param bOverlapAllowed Allows two consecutive angles to share
      *        a common symbol (e.g. 4157*1114).
+     * @param bOverflowAllowed Accepts an arcminute higher than 59 and converts it to degree
      * @param symbol Predicate defining valid symbols.
      */
-    explicit MapLex(bool bOverlapAllowed = true, symbol_t symbol = symbolsDefault);
+    explicit MapLex(bool bOverlapAllowed = true, bool bOverflowAllowed = false, symbol_t symbol = symbolsDefault);
 
     MapLex(const MapLex&) = delete;
     MapLex(MapLex&&) = delete;
@@ -99,10 +100,11 @@ private:
      * @brief Parses a four-digit angle in DDMM format.
      * @return Parsed angle, or std::nullopt if the input is invalid.
      */
-    static std::optional<Angle> parseAngle(std::string_view from);
+    std::optional<Angle> parseAngle(std::string_view from) const;
 
     symbol_t m_symbol;
     const bool m_bOverlapAllowed;
+    const bool m_bOverflowAllowed;
 };
 
 } // namespace RainMachine

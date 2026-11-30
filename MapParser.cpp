@@ -2,8 +2,8 @@
 
 namespace RainMachine {
 
-MapParser::MapParser(bool bOverlapAllowed)
-    : m_pMapLex(new MapLex(bOverlapAllowed))
+MapParser::MapParser(bool bOverlapAllowed, bool bOverflowAllowed)
+    : m_pMapLex(new MapLex(bOverlapAllowed,bOverflowAllowed))
 {
 }
 
