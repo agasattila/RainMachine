@@ -23,7 +23,8 @@ add_executable(RainMachine main.cpp
     CalibrationLex.h CalibrationLex.cpp
     CalibrationParser.h CalibrationParser.cpp
     TextProcess.h TextProcess.cpp
-    MapLex.h MapLex.cpp)
+    MapLex.h MapLex.cpp
+    MapParser.h MapParser.cpp)
 
 include(GNUInstallDirs)
 install(TARGETS RainMachine
@@ -40,6 +41,8 @@ add_executable(RainMachine_test
     TextProcess.cpp
     tests/MapLex_test.cpp
     MapLex.cpp
+    tests/MapParser_test.cpp
+    MapParser.cpp
 )
 
 target_include_directories(RainMachine_test PRIVATE
