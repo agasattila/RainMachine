@@ -107,7 +107,7 @@ RainMachine <cmd> <file> <opts>
 | `calibration` | Decode calibration values and calculate their sum. |
 | `map` | Extract geographical coordinates from encoded map data. |
 
-## Decoding Calibration
+## Decoding the calibration document
 
 The calibration decoder identifies the first and last digits in each input line and combines them into a two-digit calibration value.
 
@@ -162,13 +162,27 @@ Enable all supported calibration decoding options:
 ./build/RainMachine calibration data/calibration.txt -zero -overlap -verbose
 ```
 
-## Decoding Map
+## Decoding Map: "Finding the drought spots"
 
 The map decoder extracts geographical coordinate pairs from input lines containing encoded data.
 
 Each coordinate component consists of four digits representing degrees and minutes. A valid symbol must be located immediately before or after the four-digit sequence.
 
 Both coordinate components must appear on the same input line.
+
+### Rain Machine Coverage: "Saving the vineyards"
+
+In addition to extracting geographical coordinates, the application determines whether each identified region is within the operational range of the rain machine.
+
+The calculation follows the simplified geographical model defined in the specification:
+
+- Rain machine location: Rome (41°53', 12°28').
+- Operational range: 2000 km.
+- One degree corresponds to 111 km along both geographical axes.
+
+All coordinates are converted to arcminutes, and the distance comparison is performed entirely using 64-bit integer arithmetic. This eliminates the need for floating-point calculations and square root operations.
+
+Coordinates within the operational range are marked with `<In range>` in the output.
 
 ### Command-specific options
 
