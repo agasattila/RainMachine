@@ -16,6 +16,7 @@ FetchContent_Declare(
     GIT_SHALLOW TRUE
 )
 
+set(INSTALL_GTEST OFF CACHE BOOL "Disable GoogleTest installation" FORCE)
 FetchContent_MakeAvailable(googletest)
 
 
@@ -30,6 +31,14 @@ include(GNUInstallDirs)
 install(TARGETS RainMachine
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+)
+
+install(DIRECTORY data
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/${PROJECT_NAME}
+)
+
+install(FILES README.md
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/${PROJECT_NAME}
 )
 
 add_executable(RainMachine_test
