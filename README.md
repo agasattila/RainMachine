@@ -196,7 +196,7 @@ Coordinates within the operational range are marked with `<In range>` in the out
 The following cases are not explicitly addressed by the original specification:
 
 - **Shared symbols:** Can a single symbol between two coordinate components validate both? For example, `4157*1114`.
-- **Multiple coordinates:** If a line contains more than two valid coordinate components, should the entire line be rejected, or should only the first two components be used?
+- **Multiple coordinates:** If a line contains more than two valid coordinate components, should the entire line be rejected, or should only the first two components be used? **Current implementation accepts lines with exactly two coordinates**
 - **Symbol definition:** The specification explicitly excludes dots but does not define the complete set of valid symbols. This implementation treats any character other than a digit or a dot as a valid symbol. Consequently, whitespace is also considered a valid symbol.
 - **Minute overflow:** The supplied `map.txt` file contains a coordinate component with a minute value greater than 59 (`4566=`). The specification does not define whether such values should be rejected or normalized.
 
