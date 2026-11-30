@@ -27,3 +27,32 @@ TEST_F(TextProcessTest, Calibration_example)
 
     EXPECT_EQ(result,345);
 }
+
+TEST_F(TextProcessTest, Map_example)
+{
+    std::stringstream input;
+    input<<"*4157..%1114.."<<std::endl;
+    input<<"...*.........."<<std::endl;
+    input<<"..35../66633.."<<std::endl;
+    input<<"......#......."<<std::endl;
+    input<<".4517+..1617*."<<std::endl;
+    input<<".....+.58....."<<std::endl;
+    input<<"..592........."<<std::endl;
+    input<<"......%755...."<<std::endl;
+    input<<"...$.*........"<<std::endl;
+    input<<".%1664.598...."<<std::endl;
+    input<<".%0500.%5559.."<<std::endl;
+
+    testing::internal::CaptureStdout();
+
+    process.map_locate(input);
+
+    const auto output = testing::internal::GetCapturedStdout();
+
+    EXPECT_EQ(output,
+              "41°57' 11°14' <In range>\n"
+              "45°17' 16°17' <In range>\n"
+              "5°0' 55°59'\n"
+              );
+
+}

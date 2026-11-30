@@ -3,6 +3,7 @@
 
 #include <iostream>
 #include <string>
+#include <array>
 #include <cstdint>
 
 namespace RainMachine {
@@ -33,9 +34,13 @@ public:
 
     std::uint64_t calibration(std::istream& is, const bool bAllowOverlap = true, const bool bAcceptZero = false);
 
+    void map_locate(std::istream& is, const bool bAllowOverlap = true);
+
 private:
     bool m_bVerbose;
-
+    static constexpr std::array<int,4> romeRaw{41,53,12,28};
+    static constexpr int machine_range = 2000;
+    static constexpr int conversion = 111;
 };
 
 } // namespace RainMachine
