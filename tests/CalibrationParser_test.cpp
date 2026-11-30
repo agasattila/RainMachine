@@ -6,6 +6,13 @@
 
 using RainMachine::CalibrationParser;
 
+static_assert(std::is_default_constructible_v<CalibrationParser>);
+static_assert(!std::is_copy_constructible_v<CalibrationParser>);
+static_assert(!std::is_move_constructible_v<CalibrationParser>);
+static_assert(!std::is_copy_assignable_v<CalibrationParser>);
+static_assert(!std::is_move_assignable_v<CalibrationParser>);
+
+
 class CalibrationParserTest : public ::testing::Test
 {
 protected:

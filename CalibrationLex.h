@@ -56,7 +56,12 @@ public:
      *        ('0') and spelled-out ("zero") forms.
      *        Disabled by default.
      */
-    CalibrationLex(const bool bAcceptZero = false);
+    explicit CalibrationLex(const bool bAcceptZero = false);
+
+    CalibrationLex(const CalibrationLex&) = delete;
+    CalibrationLex(CalibrationLex&&) = delete;
+    CalibrationLex& operator=(const CalibrationLex&) = delete;
+    CalibrationLex& operator=(CalibrationLex&&) = delete;
 
 
     /**

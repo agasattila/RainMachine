@@ -6,6 +6,13 @@
 
 using RainMachine::TextProcess;
 
+static_assert(std::is_default_constructible_v<TextProcess>);
+static_assert(!std::is_copy_constructible_v<TextProcess>);
+static_assert(!std::is_move_constructible_v<TextProcess>);
+static_assert(!std::is_copy_assignable_v<TextProcess>);
+static_assert(!std::is_move_assignable_v<TextProcess>);
+
+
 class TextProcessTest : public ::testing::Test
 {
 protected:

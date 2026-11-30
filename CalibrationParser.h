@@ -24,8 +24,13 @@ public:
      * @param bAllowOverlap Allow overlapping digit patterns. (eg.: "one" => 11, "twone" => 21)
      * @param bAcceptZero Recognize both numeric and spelled-out zero.
      */
-    CalibrationParser(const bool bAllowOverlap = true, const bool bAcceptZero = false);
+    explicit CalibrationParser(const bool bAllowOverlap = true, const bool bAcceptZero = false);
     ~CalibrationParser();
+
+    CalibrationParser(const CalibrationParser&) = delete;
+    CalibrationParser(CalibrationParser&&) = delete;
+    CalibrationParser& operator=(const CalibrationParser&) = delete;
+    CalibrationParser& operator=(CalibrationParser&&) = delete;
 
     typedef std::optional<unsigned int> Result_t;
 

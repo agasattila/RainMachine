@@ -6,6 +6,13 @@
 
 using RainMachine::CalibrationLex;
 
+static_assert(std::is_default_constructible_v<CalibrationLex>);
+static_assert(!std::is_copy_constructible_v<CalibrationLex>);
+static_assert(!std::is_move_constructible_v<CalibrationLex>);
+static_assert(!std::is_copy_assignable_v<CalibrationLex>);
+static_assert(!std::is_move_assignable_v<CalibrationLex>);
+
+
 class CalibrationLexTest : public ::testing::Test
 {
 protected:

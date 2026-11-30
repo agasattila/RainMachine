@@ -101,6 +101,9 @@ int main(int argc, char* argv[])
     }catch(std::exception& ex){
         std::cerr<<ex.what()<<std::endl;
         return EXIT_FAILURE;
+    }catch(...) {
+        std::cerr<<"Unhandled exception"<<std::endl;
+        return EXIT_FAILURE;
     }
 
     // Check for input stream errors.

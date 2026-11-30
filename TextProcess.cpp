@@ -11,7 +11,7 @@ TextProcess::TextProcess(const bool bVerbose) : m_bVerbose(bVerbose)
 {
 }
 
-std::uint64_t TextProcess::calibration(std::istream &is, const bool bAllowOverlap, const bool bAcceptZero)
+std::uint64_t TextProcess::calibration(std::istream &is, const bool bAllowOverlap, const bool bAcceptZero) const
 {
     CalibrationParser parser(bAllowOverlap,bAcceptZero);
     const bool bVerbose = m_bVerbose;
@@ -48,8 +48,8 @@ void TextProcess::map_locate(std::istream &is, const bool bAllowOverlap, const b
 {
     MapParser parser(bAllowOverlap,bAllowOverflow);
     MapParser::Coordinate rome {
-                               MapParser::Angle{romeRaw[0],romeRaw[1]}
-                               ,MapParser::Angle{romeRaw[2],romeRaw[3]}
+                               MapParser::Angle{rome_raw_coordinates[0],rome_raw_coordinates[1]}
+                               ,MapParser::Angle{rome_raw_coordinates[2],rome_raw_coordinates[3]}
                                 };
     std::int64_t upperBound = static_cast<std::int64_t>(machine_range) * machine_range *60*60;
     std::int64_t conversion = this->conversion;
@@ -60,7 +60,7 @@ void TextProcess::map_locate(std::istream &is, const bool bAllowOverlap, const b
 
         //Calculate range criteria with integer arithmetic
         //
-        // sqrt(x**2+y**2)<range*range
+        // sqrt(x**2+y**2)<range
         // km = arcminute*111/60
         // (x*x+y*y)*111*111/60/60 < range*range
         // (x*x+y*y)*111*111 < 60 * 60 *range*range
@@ -93,11 +93,6 @@ void TextProcess::map_locate(std::istream &is, const bool bAllowOverlap, const b
             std::cout<<std::endl;
 
     });
-
-
 }
-
-
-
 
 } // namespace RainMachine
