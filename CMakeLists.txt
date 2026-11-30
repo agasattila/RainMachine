@@ -5,19 +5,43 @@ project(RainMachine LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-enable_testing()
+include(CTest)
 
-include(FetchContent)
+if(BUILD_TESTING)
+    include(FetchContent)
 
-FetchContent_Declare(
-    googletest
-    GIT_REPOSITORY https://github.com/google/googletest.git
-    GIT_TAG v1.15.2
-    GIT_SHALLOW TRUE
-)
+    FetchContent_Declare(
+        googletest
+        GIT_REPOSITORY https://github.com/google/googletest.git
+        GIT_TAG v1.15.2
+        GIT_SHALLOW TRUE
+    )
 
-set(INSTALL_GTEST OFF CACHE BOOL "Disable GoogleTest installation" FORCE)
-FetchContent_MakeAvailable(googletest)
+    set(INSTALL_GTEST OFF CACHE BOOL "Disable GoogleTest installation" FORCE)
+    FetchContent_MakeAvailable(googletest)
+
+    add_executable(RainMachine_test
+        tests/CalibrationLex_test.cpp
+        CalibrationLex.cpp
+        tests/CalibrationParser_test.cpp
+        CalibrationParser.cpp
+        tests/TextProcess_test.cpp
+        TextProcess.cpp
+        tests/MapLex_test.cpp
+        MapLex.cpp
+        tests/MapParser_test.cpp
+        MapParser.cpp
+    )
+
+    target_include_directories(RainMachine_test PRIVATE
+        ${PROJECT_SOURCE_DIR}
+    )
+
+    target_link_libraries(RainMachine_test PRIVATE GTest::gtest_main)
+
+    include(GoogleTest)
+    gtest_discover_tests(RainMachine_test)
+endif()
 
 
 add_executable(RainMachine main.cpp
@@ -28,6 +52,7 @@ add_executable(RainMachine main.cpp
     MapParser.h MapParser.cpp)
 
 include(GNUInstallDirs)
+
 install(TARGETS RainMachine
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
@@ -41,24 +66,4 @@ install(FILES README.md
     DESTINATION ${CMAKE_INSTALL_DATADIR}/${PROJECT_NAME}
 )
 
-add_executable(RainMachine_test
-    tests/CalibrationLex_test.cpp
-    CalibrationLex.cpp
-    tests/CalibrationParser_test.cpp
-    CalibrationParser.cpp
-    tests/TextProcess_test.cpp
-    TextProcess.cpp
-    tests/MapLex_test.cpp
-    MapLex.cpp
-    tests/MapParser_test.cpp
-    MapParser.cpp
-)
 
-target_include_directories(RainMachine_test PRIVATE
-    ${PROJECT_SOURCE_DIR}
-)
-
-target_link_libraries(RainMachine_test PRIVATE GTest::gtest_main)
-
-include(GoogleTest)
-gtest_discover_tests(RainMachine_test)
